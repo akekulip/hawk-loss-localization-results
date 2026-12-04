@@ -1,5 +1,7 @@
 # Hawk | Finding the link that lost packets
 
+[P4 switch and C receiver excerpts](code/) | [Original two-switch plot](results.png)
+
 **Project summary by Philip Akekudaga**
 
 When a switch sprays traffic across multiple paths, an end host can see missing packets without knowing which link dropped them. The Hawk experiment tested whether a receiving switch could account for those drops and whether a per-interval decision could identify the faulty link.
