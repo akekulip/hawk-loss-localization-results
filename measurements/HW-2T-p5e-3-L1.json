@@ -1,0 +1,543 @@
+{
+ "experiment": "two-Tofino end-to-end",
+ "A": "UfiSpace",
+ "B": "Netberg Aurora 610",
+ "link": "A31<->B51 (dev136<->dev176) 100G QSFP",
+ "fault_sublink": 32,
+ "fault_epoch": 10,
+ "rate": 0.005,
+ "pps": 10000,
+ "secs": 3.0,
+ "epochs": [
+  {
+   "epoch": 0,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 1,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 2,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 3,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 4,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 5,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 6,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 7,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 8,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 9,
+   "faulty": false,
+   "armed": 0,
+   "sent": 60000,
+   "injector_delta": 0,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 0,
+    "48": 0
+   },
+   "rejected_sublinks": [],
+   "rejected_vlinks": []
+  },
+  {
+   "epoch": 10,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 11,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 12,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 13,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 14,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 15,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 16,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 17,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 18,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 19,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 20,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 21,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 22,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 23,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 24,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 25,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 26,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 27,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 28,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  },
+  {
+   "epoch": 29,
+   "faulty": true,
+   "armed": 75,
+   "sent": 60000,
+   "injector_delta": 75,
+   "losses": {
+    "0": 0,
+    "16": 0,
+    "32": 75,
+    "48": 0
+   },
+   "rejected_sublinks": [
+    32
+   ],
+   "rejected_vlinks": [
+    2
+   ]
+  }
+ ]
+}

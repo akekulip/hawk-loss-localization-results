@@ -1,57 +1,81 @@
-"""Compare packet accounting with link identification. Philip Akekudaga."""
-from pathlib import Path
-import csv
+"""Summarize Hawk's recorded two-switch hardware experiment."""
 
-import matplotlib.pyplot as plt
+import csv
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-INK = "#172f45"
-BLUE = "#226896"
-ORANGE = "#b34e1f"
-MUTED = "#546676"
 
 
-def read_rows(filename):
-    with (ROOT / filename).open(newline="", encoding="utf-8") as source:
-        return list(csv.DictReader(source))
+@dataclass
+class Summary:
+    runs: int = 0
+    injected_drops: int = 0
+    accounted_drops: int = 0
+    faulted_intervals: int = 0
+    correct_link_intervals: int = 0
 
 
-def percentage(part, total):
-    if total <= 0 or not 0 <= part <= total:
-        raise ValueError(f"Invalid measurement: {part}/{total}")
-    return 100 * part / total
+def read_measurements():
+    paths = sorted((ROOT / "measurements").glob("HW-2T-*.json"))
+    if not paths:
+        raise FileNotFoundError("No two-switch measurements found")
+    for path in paths:
+        yield path.stem, json.loads(path.read_text(encoding="utf-8"))
+
+
+def fault_vlink(run):
+    return run["fault_vlink"] if "fault_vlink" in run else run["fault_sublink"] >> 4
+
+
+def recovered_on_link(epoch, vlink):
+    return sum(
+        drops for sublink, drops in epoch["losses"].items()
+        if (int(sublink) >> 4) == vlink and drops > 0
+    )
 
 
 def main():
-    rows = read_rows("hardware_results.csv")
-    metrics = [
-        ("Packets accounted for", "accounted_drops", "injected_drops", BLUE),
-        ("Intervals naming the faulty link", "correct_link_intervals", "faulted_intervals", ORANGE),
+    summary = defaultdict(Summary)
+    exact = control_epochs = control_reports = 0
+    for _, run in read_measurements():
+        affected = [epoch for epoch in run["epochs"] if epoch["faulty"]]
+        if not affected:
+            control_epochs += len(run["epochs"])
+            control_reports += sum(bool(epoch["rejected_vlinks"]) for epoch in run["epochs"])
+            continue
+
+        vlink = fault_vlink(run)
+        row = summary[run["rate"]]
+        row.runs += 1
+        for epoch in affected:
+            injected = epoch["injector_delta"]
+            recovered = recovered_on_link(epoch, vlink)
+            exact += injected == recovered
+            row.injected_drops += injected
+            row.accounted_drops += recovered
+            row.faulted_intervals += 1
+            row.correct_link_intervals += epoch["rejected_vlinks"] == [vlink]
+
+    computed = [
+        {"injected_loss_percent": f"{100 * rate:g}", **{
+            key: str(value) for key, value in vars(row).items()
+        }}
+        for rate, row in sorted(summary.items(), reverse=True)
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.7), sharey=True)
-    fig.subplots_adjust(left=.14, right=.96, top=.71, bottom=.28, wspace=.28)
-    fig.suptitle("Measuring loss and identifying the faulty link", x=.045, ha="left",
-                 fontsize=18, color=INK, fontweight="bold")
-    for ax, (title, part_key, total_key, color) in zip(axes, metrics):
-        ax.set_title(title, fontsize=11, loc="left", color=INK)
-        for y, row in enumerate(rows):
-            part, total = int(row[part_key]), int(row[total_key])
-            pct = percentage(part, total)
-            ax.barh(y, 100, height=.38, color="#e9eef2")
-            ax.barh(y, pct, height=.38, color=color)
-            ax.text(96 if pct > 65 else 4, y, f"{part}/{total}",
-                    ha="right" if pct > 65 else "left", va="center",
-                    color="white" if pct > 65 else INK, fontweight="bold")
-            print(f"{row['injected_loss_percent']}% loss, {title}: {part}/{total} ({pct:.0f}%)")
-        ax.set(xlim=(0, 100), ylim=(len(rows)-.5, -.5), xticks=[0, 50, 100])
-        ax.set_xticklabels(["0%", "50%", "100%"])
-        ax.set_yticks(range(len(rows)), [r["injected_loss_percent"]+"% loss" for r in rows])
-        ax.spines[:].set_visible(False)
-        ax.tick_params(axis="both", length=0, colors=MUTED)
-    fig.text(.045, .09, "Two Tofino-1 switches, one faulty link. Labels show the numerator and denominator.",
-             color=MUTED, fontsize=10)
-    fig.text(.96, .018, "Philip Akekudaga", ha="right", fontsize=8, color=MUTED)
-    fig.savefig(ROOT / "results.png", dpi=180, facecolor="white", metadata={"Author": "Philip Akekudaga"})
+    with (ROOT / "hardware_results.csv").open(newline="", encoding="utf-8") as stream:
+        if computed != list(csv.DictReader(stream)):
+            raise ValueError("The CSV summary differs from the recorded hardware observations")
+
+    for row in computed:
+        print(f"{row['injected_loss_percent']}%: {row['accounted_drops']} of "
+              f"{row['injected_drops']} drops accounted for; correct link named in "
+              f"{row['correct_link_intervals']}/{row['faulted_intervals']} faulted intervals.")
+    total = sum(row.faulted_intervals for row in summary.values())
+    print(f"Equal injector and receiver counts in {exact}/{total} faulted intervals.")
+    print(f"Control: {control_reports} link reports over {control_epochs} intervals.")
 
 
 if __name__ == "__main__":
